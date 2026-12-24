@@ -19,4 +19,4 @@ is what matters for the printers from them, saved in December 2026: 283,781 file
 
 **Licence:** the development server says "Unless otherwise noted, all files in this archive are licensed under the GPLv3
 and/or CC BY SA 4.0." A file with its own licence keeps it. This is Aleph Objects' and FAME 3D's work, not ours, and the
-archive isn't affiliated with LulzBot. Something here that shouldn't be? Open an issue and it will be taken down.
+archive isn't affiliated with LulzBot. Something here that shouldn't be? Open an issue and we will review it.

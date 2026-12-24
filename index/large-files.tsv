@@ -1,0 +1,4 @@
+download	bytes	sha256	original_sha256	original_path
+toolchain-avr.tar.gz	104055030	d044c86c97ae55cc68f67f97075f7820d8491da5c0e6ef5f44367e6aa62620d4	d044c86c97ae55cc68f67f97075f7820d8491da5c0e6ef5f44367e6aa62620d4	download.lulzbot.com/TAZ/6.0/software/2016Q2/Marlin/toolchain-avr.tar.gz
+AO-100-User_Manual-print.pdf	109157270	4d8e3e729c650465b100b78da552cfb5aea5dd4d3d4380715b74d7eb16a38fe2	4d8e3e729c650465b100b78da552cfb5aea5dd4d3d4380715b74d7eb16a38fe2	download.lulzbot.com/AO-100/documentation/2012Q3/AO-100-User_Manual-print.pdf
+a68cb556-cura-lulzbot_3.2.23_amd64.deb	114674034	a68cb556b2605487ff6a5b65a0f61499e9158ce8a26e25c2d8c115eb1209d9ad	a68cb556b2605487ff6a5b65a0f61499e9158ce8a26e25c2d8c115eb1209d9ad	download.lulzbot.com/Mini/2.0.1/software/cura_lulzbot_edition/debian/jessie/cura-lulzbot_3.2.23_amd64.deb

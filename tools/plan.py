@@ -2,27 +2,23 @@
 """Plans which repo each file goes to. plan.py <download.tsv.xz> <devel.tsv.xz> <paths to leave out.txt> <out dir>
 Writes <repo>.jsonl, one [server, path, size, sha256, name in repo] per file, and large.tsv: files over GitHub's
 100 MiB limit, which go to a release (the repo gets a small text file with the link in their place)."""
-import collections, json, lzma, re, sys
+import collections, json, lzma, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from select_files import keep
 dl, dv, heldf, out = sys.argv[1:5]
 held = set(open(heldf, encoding='utf8').read().split('\n'))
 MAX = 99 * 2**20
-TAZ_DEV_OLD = re.compile(r'^\d')
 def repo(h, p):
-    t, s = p[0], (p[1] if len(p) > 2 else '')
-    if h == 'download':
-        if t == 'TAZ': return 'lulzbot-taz' if re.match(r'^\d', s) else 'lulzbot-taz-pro-accessories'
-        return 'lulzbot-mini' if t == 'Mini' else 'lulzbot-products'
-    if t == 'TAZ':
-        if s == 'accessories': return 'lulzbot-dev-taz-accessories'
-        return 'lulzbot-dev-taz' if TAZ_DEV_OLD.match(s) else 'lulzbot-dev-taz-projects'
-    if t == 'mini': return 'lulzbot-dev-mini-software' if 'software' in p[1:3] or s == 'accessories' else 'lulzbot-dev-mini'
-    return 'lulzbot-dev'
+    taz = p[0] == 'TAZ'
+    if h == 'download': return 'lulzbot-taz' if taz else 'lulzbot-mini-and-early'
+    return 'lulzbot-taz-development' if taz else 'lulzbot-mini-and-early-development'
 files, uniq, large = collections.defaultdict(list), collections.defaultdict(dict), []
 for h, f in (('download', dl), ('devel', dv)):
     for l in lzma.open(f, 'rb').read().decode('utf8').split('\n')[1:]:
         c = l.split('\t')
         if len(c) < 6 or c[0] in held: continue
         parts, size = c[0].split('/'), int(c[1]); r = repo(h, parts)
+        if not keep(h, c[0], size): continue
         name = '/'.join('dot-' + x[1:] if x.lower() in ('.git', '.gitmodules', '.gitattributes') else x for x in parts)
         if size > MAX: large.append((h, c[0], size, c[2], r, name))
         else: files[r].append([h + '.lulzbot.com', c[0], size, c[2], name]); uniq[r][c[2]] = size

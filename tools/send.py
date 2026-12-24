@@ -19,10 +19,12 @@ def tip(r):
 def push(r, old, new):
     revs = new + ('' if old == '0' * 40 else f'\\n^{old}') + '\\n'
     p = subprocess.Popen(SSH[:1] + ['-n'] + SSH[1:] + [f"printf '{revs}' | nice git -C {repos}/{r}.git pack-objects -q --revs --stdout --threads=2"], stdout=subprocess.PIPE)
+    first = p.stdout.read(1 << 20)  # wait for the pack before opening the connection, or GitHub gives up
     line = f'{old} {new} refs/heads/main\0 report-status agent=git/2.39'.encode(); sent = [0]
     def body():
         yield b'%04x' % (len(line) + 4) + line + b'0000'
-        while b := p.stdout.read(1 << 20): sent[0] += len(b); yield b
+        b = first
+        while b: sent[0] += len(b); yield b; b = p.stdout.read(1 << 20)
         if p.wait(): raise RuntimeError('making the pack failed')
     c = http.client.HTTPSConnection('github.com', timeout=1800)
     c.request('POST', f'/{ORG}/{r}.git/git-receive-pack', body=body(), encode_chunked=True, headers={'Transfer-Encoding': 'chunked', 'User-Agent': 'git/2.39',
